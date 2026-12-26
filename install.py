@@ -301,8 +301,9 @@ def install_dashboard(c, rep, apply):
     if not apply:
         return rep.add("dashboard", body["title"], status, "ml-job-health")
     st, r = c.kb("PUT", "/api/dashboards/ml-job-health", body)
-    rep.add("dashboard", body["title"], "OK" if st == 200 else "ERROR",
-            "ml-job-health" if st == 200 else json.dumps(r)[:300])
+    ok = st in (200, 201)          # 201 when the dashboard did not exist yet
+    rep.add("dashboard", body["title"], "OK" if ok else "ERROR",
+            "ml-job-health" if ok else json.dumps(r)[:300])
 
 
 # ----------------------------------------------------------------------------- main
